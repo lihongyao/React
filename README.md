@@ -1,10 +1,12 @@
 # 概述
 
-[React >>](https://zh-hans.react.dev/) 是 Facebook 在2013年推出的一个用于构建 Web 和原生交互界面的库。
+[React ↪](https://zh-hans.react.dev/) 是 Facebook 在2013年推出的一个用于构建 Web 和原生交互界面的库。
 
-> 注意：本系列文章是基于 React 19 + tailwindscss + Next.js 的一个学习指南，开始之前，建议您先了解  [Next.js](https://nextjs.org/)  和 [tailwindscss](https://tailwindcss.com/) 的一些基础用法，若您想获取 React 总览，请点击 [这里 >>](https://zh-hans.react.dev/reference/react)。
+> 注意：本系列文章是基于 React 19 + tailwindscss + Next.js 的一个学习指南，开始之前，建议您先了解  [Next.js](https://nextjs.org/)  和 [tailwindscss](https://tailwindcss.com/) 的一些基础用法，若您想获取 React 总览，请点击 [这里 ↪](https://zh-hans.react.dev/reference/react)。
 
-2024 年 12 月 05 日，React 19 稳定版本正式发布，欲知详情，请参考 [这里 >>](https://zh-hans.react.dev/blog/2024/12/05/react-19)
+2024 年 12 月 05 日，React 19 稳定版本正式发布，欲知详情，请参考 [这里 ↪](https://zh-hans.react.dev/blog/2024/12/05/react-19)
+
+>  React 的本质，是 “**用纯函数描述 UI，再用一套可中断的 diff 算法，把描述变成对宿主环境的最小操作集合**”
 
 # 构建项目
 
@@ -20,7 +22,7 @@
 $ pnpm create vite <project-name> --template react-ts
 ```
 
-> **提示**：参考 [搭建第一个 Vite 项目 >>](<https://cn.vitejs.dev/guide/#scaffolding-your-first-vite-project>)
+> **提示**：参考 [搭建第一个 Vite 项目 ↪](<https://cn.vitejs.dev/guide/#scaffolding-your-first-vite-project>)
 
 ## Next.js
 
@@ -30,7 +32,7 @@ $ pnpm create vite <project-name> --template react-ts
 $ npx create-next-app@latest
 ```
 
-> **提示**：参考 [Automatic installation >>](https://nextjs.org/docs/app/getting-started/installation#automatic-installation)
+> **提示**：参考 [Automatic installation ↪](https://nextjs.org/docs/app/getting-started/installation#automatic-installation)
 
 # 课前准备
 
@@ -108,9 +110,8 @@ export default defineConfig((_config: ConfigEnv): UserConfig => {
 ```tsx
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     },
   },
 }
@@ -176,6 +177,10 @@ $ pnpm dev
 ```
 
 > **提示**：打开浏览器，访问 http://localhost:5173/  查看页面效果，输出：*Hello,React.js*
+
+# 扩展
+
+- [React 19.3.1 源码深度剖析 ↪](https://juejin.cn/column/7697170146293071881)
 
 # 结语
 

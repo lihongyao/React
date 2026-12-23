@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    min-width: 320px;
+    background: #f3f4ef;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    color: #171a18;
+    background: #caff4a;
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 280ms;
+}
+
+::view-transition-old(root) {
+  animation: page-out 280ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 320ms ease both;
+}
+
+::view-transition-group(artwork-layers-in-motion) {
+  z-index: 100;
+  animation-duration: 800ms;
+  animation-timing-function: cubic-bezier(0.22, 0.76, 0.18, 1);
+}
+
+::view-transition-old(artwork-layers-in-motion),
+::view-transition-new(artwork-layers-in-motion) {
+  height: 100%;
+  overflow: hidden;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
